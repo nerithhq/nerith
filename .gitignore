@@ -11,3 +11,7 @@ brand/rejected/
 .DS_Store
 *.key
 .env*
+
+# studio: runtime data holds the studio key and the encrypted buyback wallet
+studio/data/
+studio/node_modules/

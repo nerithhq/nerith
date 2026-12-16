@@ -1,11 +1,19 @@
 #!/usr/bin/env bash
 # Deploy the Nerith site + API to the VPS (https://nerith.xyz).
 #   ./deploy.sh          upload web/, src/ and public data, restart nerith-web
+#   ./deploy.sh --studio update the owner panel (nerith-studio)
 #   ./deploy.sh --setup  first time: systemd unit + nginx (http), then cert once DNS points here
 # The keeper (nerith-keeper) and its key in /opt/nerith/secrets are not touched.
 set -euo pipefail
 IP=203.194.113.116; HOST="${HOST:-root@$IP}"; R=/opt/nerith; DOMAIN=nerith.xyz; PORT=5955
 cd "$(dirname "$0")"
+
+# ./deploy.sh --studio : update the owner panel (/studio, /api/studio/, /api/token) and restart it. Its data and keys stay on the server.
+if [ "${1:-}" = "--studio" ]; then
+  rsync -az --exclude node_modules --exclude data studio/ "$HOST:$R/studio/"
+  ssh "$HOST" "cd $R/studio && npm ci --omit=dev --silent && systemctl restart nerith-studio && sleep 3 && systemctl is-active nerith-studio"
+  exit 0
+fi
 
 rsync -az --delete --exclude .DS_Store web/ "$HOST:$R/web/"
 rsync -az src/live.mjs src/server.mjs "$HOST:$R/src/"
