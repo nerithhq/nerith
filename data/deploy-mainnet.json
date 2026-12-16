@@ -1,0 +1,13 @@
+{
+  "network": "mainnet",
+  "chainId": 4663,
+  "stock": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+  "usdg": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+  "clock": "0x1E553e983b88C82230495Ce7339BEB2A99739793",
+  "oracle": "0x99021Da57717fFB6189ABF1723Ee199dBe79FD02",
+  "pool": "0x1F304266b782D6E96727B742722bb3fd4F8FCf6b",
+  "window": 900,
+  "minAmount": "0.01",
+  "deployer": "0x15f1A34FDA86d66E0Fc7B71D14b137b56b32E763",
+  "deployedAt": "2026-12-16T06:07:05.968Z"
+}

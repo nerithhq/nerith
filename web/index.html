@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nerith | The weekend anchor for tokenized stocks</title>
+<meta name="description" content="When the exchange closes, Nerith anchors Robinhood Chain stock pools to the price still trading overnight. Reported every hour, open to challenge, settled on-chain. The bot that waits for Monday pays the gap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/logo-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Nerith home">
+    <img class="mark" src="img/logo-64.png" alt="" width="24" height="24">
+    <span>Nerith</span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="#top" class="on">Home</a>
+    <a href="#caps">How it works</a>
+    <a href="#states">Market states</a>
+    <a href="#nums">Backtest</a>
+    <a href="https://github.com/nerithhq/nerith" class="soc" aria-label="Nerith on GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <a href="app/" class="pill">Open the desk</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero dark">
+  <div class="hero-copy">
+    <p class="eyebrow"><i></i>The weekend anchor for tokenized stocks</p>
+    <h1 class="h-hero">The exchange<br>sleeps. The price<br>keeps <span class="rot" id="rot">moving</span><b class="dot">.</b></h1>
+    <p class="lede">Nerith anchors Robinhood Chain stock pools to the price still trading overnight on Hyperliquid perps. Reported every hour, open to challenge, settled on-chain. The bot that waits for Monday pays the gap.</p>
+    <div class="ctas">
+      <a class="btn" href="app/">Open the desk</a>
+      <a class="btn-text" href="#caps">How it works</a>
+    </div>
+    <dl class="hstats">
+      <div><dt id="hs-saved">–</dt><dd>Weekend LP loss cut, TSLA</dd></div>
+      <div><dt id="hs-err">–</dt><dd>Anchor vs Monday open</dd></div>
+      <div><dt>1h</dt><dd>Between anchors</dd></div>
+      <div><dt>15 min</dt><dd>Challenge window</dd></div>
+    </dl>
+  </div>
+  <div class="hero-art">
+    <canvas id="bust" aria-label="Marble bust of a sleeping sea goddess drawn in halftone dots that scatter under the cursor" role="img"></canvas>
+  </div>
+  <span class="scroll-hint">Scroll</span>
+  <button class="pause" id="pause" aria-label="Pause animation" aria-pressed="false">
+    <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="3" y="2.5" width="2" height="7"/><rect x="7" y="2.5" width="2" height="7"/></svg>
+  </button>
+</section>
+
+<!-- LIVE TAPE -->
+<div class="marquee" aria-label="Live anchors">
+  <div class="track" id="tape">
+    <span>Robinhood Chain</span><span>USDG</span><span>Hyperliquid HIP-3</span><span>TSLA</span><span>NVDA</span><span>SPY</span><span>NYSE calendar</span><span>Report and challenge</span><span>x · y = k</span><span>Solidity</span>
+    <span>Robinhood Chain</span><span>USDG</span><span>Hyperliquid HIP-3</span><span>TSLA</span><span>NVDA</span><span>SPY</span><span>NYSE calendar</span><span>Report and challenge</span><span>x · y = k</span><span>Solidity</span>
+  </div>
+</div>
+
+<!-- WHY -->
+<section class="why light">
+  <img class="why-art" src="img/bollard.jpg" alt="" loading="lazy">
+  <div class="why-copy">
+    <p class="eyebrow"><i></i>§01 — Why it exists</p>
+    <p class="why-text">At 4pm Friday the feed goes to <em>sleep</em> and every stock pool keeps quoting Friday's price. All weekend the real price keeps <em>trading</em> next door. On Monday a bot collects the difference from the <em>LPs</em>. Nerith makes that bot <em>pay</em> for it.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS (pinned) -->
+<section class="caps dark" id="caps">
+  <div class="caps-stick">
+    <article class="cap intro" data-i="0">
+      <div class="cap-copy">
+        <p class="eyebrow"><i></i>§02 — How it works</p>
+        <h2 class="h-big">Drop<br>anchor<br>at 4pm<b class="dot">.</b></h2>
+        <p class="hint">↓ Scroll to explore</p>
+      </div>
+      <figure class="cap-art"><img src="img/hero.jpg" alt="Marble ship anchor wrapped in chain"></figure>
+    </article>
+
+    <article class="cap" data-i="1">
+      <div class="cap-copy">
+        <p class="count"><span>01 / 05</span><i></i>Engine</p>
+        <h2 class="h-cap">Clock<b class="dot">.</b></h2>
+        <p class="cap-lede">The NYSE calendar lives on-chain, session by session, so every contract agrees on when the market is shut.</p>
+        <ul>
+          <li>Sessions stored as open and close timestamps</li>
+          <li>Holidays absent, half days end at 1pm</li>
+          <li>Open, overnight or weekend at any second</li>
+          <li>Append only: the past cannot be rewritten</li>
+        </ul>
+        <p class="tech">MarketClock.sol · 400 sessions to 2027</p>
+      </div>
+      <figure class="cap-art"><img src="img/clock.jpg" alt="Marble clock dial with a sun and a moon on the hands"></figure>
+    </article>
+
+    <article class="cap flip" data-i="2">
+      <div class="cap-copy">
+        <p class="count"><span>02 / 05</span><i></i>Engine</p>
+        <h2 class="h-cap">Watch<b class="dot">.</b></h2>
+        <p class="cap-lede">While the exchange sleeps, stock perps on Hyperliquid keep trading. That is the price Nerith watches.</p>
+        <ul>
+          <li>Mid price of the HIP-3 perp, every hour</li>
+          <li>Adjusted by its basis at the Friday close</li>
+          <li>TSLA, NVDA and SPY to start</li>
+          <li>Three times closer to Monday's open than Friday's close</li>
+        </ul>
+        <p class="tech">Hyperliquid HIP-3 · xyz:TSLA · xyz:NVDA · xyz:SP500</p>
+      </div>
+      <figure class="cap-art"><img src="img/scope.jpg" alt="Marble sailor looking through a spyglass"></figure>
+    </article>
+
+    <article class="cap" data-i="3">
+      <div class="cap-copy">
+        <p class="count"><span>03 / 05</span><i></i>Engine</p>
+        <h2 class="h-cap">Report<b class="dot">.</b></h2>
+        <p class="cap-lede">A reporter locks both sides at the price they post: the stock and its value in USDG.</p>
+        <ul>
+          <li>Two-sided bundle, stock plus USDG</li>
+          <li>One report open at a time</li>
+          <li>Untouched for 15 minutes, it becomes the anchor</li>
+          <li>Paid from a share of the pool's fees</li>
+        </ul>
+        <p class="tech">KedgeOracle.sol · USDG</p>
+      </div>
+      <figure class="cap-art"><img src="img/scales.jpg" alt="Marble balance scale with coins on one pan and a certificate on the other"></figure>
+    </article>
+
+    <article class="cap flip" data-i="4">
+      <div class="cap-copy">
+        <p class="count"><span>04 / 05</span><i></i>Engine</p>
+        <h2 class="h-cap">Challenge<b class="dot">.</b></h2>
+        <p class="cap-lede">Think the price is wrong? Trade against the bundle at that price, then post a bigger one at yours.</p>
+        <ul>
+          <li>A wrong reporter ends up trading at their own bad price</li>
+          <li>The challenger pays a 0.1% fee to the one it replaces</li>
+          <li>Each new bundle is 1.5 times the last</li>
+          <li>No vote, no committee, no operator</li>
+        </ul>
+        <p class="tech">Report and challenge, after openOracle</p>
+      </div>
+      <figure class="cap-art"><img src="img/trade.jpg" alt="Two marble hands passing a coin"></figure>
+    </article>
+
+    <article class="cap" data-i="5">
+      <div class="cap-copy">
+        <p class="count"><span>05 / 05</span><i></i>Engine</p>
+        <h2 class="h-cap">Charge<b class="dot">.</b></h2>
+        <p class="cap-lede">The pool's fee reads the clock and the anchor. Closing a gap the anchor already shows costs most of that gap.</p>
+        <ul>
+          <li>Base 0.30%, as any pool</li>
+          <li>Plus 75% of the gap, only toward the anchor</li>
+          <li>Plus one hourly sigma × √hours while closed</li>
+          <li>Stale anchor: plus 3%, capped at 50%</li>
+        </ul>
+        <p class="tech">KedgePool.sol · x · y = k</p>
+      </div>
+      <figure class="cap-art"><img src="img/tide.jpg" alt="Marble tide gauge with engraved marks and waves at its base"></figure>
+    </article>
+
+    <nav class="tabs" aria-label="Engine steps">
+      <button data-go="1"><i><b></b></i><span>01</span>Clock</button>
+      <button data-go="2"><i><b></b></i><span>02</span>Watch</button>
+      <button data-go="3"><i><b></b></i><span>03</span>Report</button>
+      <button data-go="4"><i><b></b></i><span>04</span>Challenge</button>
+      <button data-go="5"><i><b></b></i><span>05</span>Charge</button>
+    </nav>
+  </div>
+</section>
+
+<!-- MARKET STATES (circle reveal) -->
+<section class="tiers-wrap" id="states">
+  <div class="tiers-stick">
+    <div class="tiers light" id="tiersPane">
+      <div class="tiers-in">
+        <p class="eyebrow"><i></i>§03 — Market states</p>
+        <h2 class="h-two">One fee, three clocks<br><span>and a real weekend to prove it.</span></h2>
+        <div class="tiers-grid">
+          <div class="acc" role="radiogroup" aria-label="Market state">
+            <button class="row on" role="radio" aria-checked="true" data-t="0">
+              <span class="r"></span><span class="t">Open</span><span class="m">Base fee</span>
+              <span class="d">The exchange is trading. The pool tracks the live market and pays only the base 0.30%, plus the gap term if it drifts from the anchor.</span>
+            </button>
+            <button class="row" role="radio" aria-checked="false" data-t="1">
+              <span class="r"></span><span class="t">Overnight</span><span class="m">Narrow band</span>
+              <span class="d">Seventeen and a half hours shut. Anchors keep coming every hour, and the band widens a little with each hour since the last one.</span>
+            </button>
+            <button class="row" role="radio" aria-checked="false" data-t="2">
+              <span class="r"></span><span class="t">Weekend</span><span class="m">Gap priced</span>
+              <span class="d">Sixty-five hours or more. The line is TSLA's real perps price through the weekend of <b id="wk-date">–</b>. A bot that waits for Monday pays most of the gap it closes.</span>
+            </button>
+            <label class="row sw">
+              <input type="checkbox" id="stale">
+              <span class="toggle" aria-hidden="true"></span><span class="t">Anchor goes stale</span><span class="m">3h</span>
+              <span class="d">No settled report for three hours, for any reason. The pool stops trusting the band and adds a flat 3% until a fresh anchor lands.</span>
+            </label>
+          </div>
+          <div class="draw" aria-hidden="true">
+            <svg id="drawing" viewBox="0 0 520 520"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="nums dark" id="nums">
+  <p class="eyebrow"><i></i>§04 — Backtest</p>
+  <h2 class="h-mid"><span id="n-weekends">–</span> real weekends. Same arbitrage. Less of it paid by LPs.</h2>
+  <dl class="bign">
+    <div><dt><span data-k="tslaSaved">0</span><small>%</small></dt><dd>TSLA weekend LP loss cut</dd></div>
+    <div><dt><span data-k="spySaved">0</span><small>%</small></dt><dd>SPY weekend LP loss cut</dd></div>
+    <div><dt><span data-k="closer">0</span><small>×</small></dt><dd>Closer to Monday's open than Friday's close</dd></div>
+    <div><dt><span data-k="fee">0</span><small>%</small></dt><dd>Average weekend fee, TSLA</dd></div>
+  </dl>
+  <p class="note">Constant-product pool of $1M per stock. An arbitrageur trades it to the perps price every closed hour and to the real Monday open. Flat pool: 0.30%. Nerith: the fee above, with an anchor one hour old. Spot from Yahoo Finance, perps from Hyperliquid. <a href="/api/backtest">Raw data</a>.</p>
+</section>
+
+<!-- NEXT -->
+<section class="next light" id="next">
+  <div class="next-copy">
+    <p class="eyebrow"><i></i>§05 — Next move</p>
+    <h2 class="h-two solid">Anchor your pool<br>before Friday.</h2>
+    <p class="next-lede">Watch the anchor drift against Friday's close in real time, and see the fee a Nerith pool would charge right now.</p>
+    <div class="ctas">
+      <a class="btn dark-btn" href="app/">Open the desk <span aria-hidden="true">↗</span></a>
+      <a class="btn-text ink" href="#states">See the market states <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <img class="next-art" src="img/hand.jpg" alt="Marble hand holding a ship anchor by its ring" loading="lazy">
+</section>
+
+</main>
+
+<footer class="foot dark">
+  <div class="foot-top">
+    <div>
+      <a class="brand big" href="#top"><img class="mark" src="img/logo-64.png" alt="" width="24" height="24"><span>Nerith</span></a>
+      <p>The weekend anchor for tokenized stocks.</p>
+    </div>
+    <ul><li><a href="#top">Home</a></li><li><a href="#caps">How it works</a></li><li><a href="#states">Market states</a></li></ul>
+    <ul><li><a href="app/">Desk</a></li><li><a href="#nums">Backtest</a></li><li><a href="/api/backtest">Raw data</a></li><li><a href="https://github.com/nerithhq/nerith">GitHub</a></li></ul>
+  </div>
+  <p class="copy">© 2026 Nerith. An anchor narrows the gap; it does not predict Monday. Backtests are history, not a promise.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

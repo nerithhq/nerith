@@ -1,0 +1,9 @@
+cd "$(dirname "$0")"
+M="--model mflux-community/flux2-klein-4b-mflux-q4 --base-model flux2-klein-4b --steps 8"
+S="white carrara marble sculpture, isolated on a plain pure black background, museum studio lighting from the upper left, black and white photograph, sharp detail, high contrast"
+g(){ [ -f "$1.png" ] || ~/.local/bin/mflux-generate-flux2 $M --seed $2 --width $3 --height $4 --output "$1.png" --prompt "$5" ; }
+g bust-nerith 41 1024 1152 "Classical Greek marble bust of a young sea goddess asleep, eyes gently closed, serene face, long hair flowing in waves like the sea, draped shoulders, head and shoulders, frontal view, $S"
+g coin-a 51 1024 1024 "A round medallion coin, wide polished gold border with a Greek key meander pattern, dark brushed silver field, in the center a high relief silver face of a serene young woman asleep with eyes closed, flowing polished gold hair shaped like ocean waves, symmetrical, frontal, on a pure black background, studio product lighting, ultra detailed, no text, no letters, no inscription"
+g coin-b 52 1024 1024 "A round medallion coin, wide polished gold border with a Greek key meander pattern, dark brushed silver field, in the center a high relief silver face of a serene young woman asleep with eyes closed, flowing polished gold hair shaped like ocean waves, symmetrical, frontal, on a pure black background, studio product lighting, ultra detailed, no text, no letters, no inscription"
+g coin-c 53 1024 1024 "A round medallion coin, wide polished gold border with a Greek key meander pattern, dark brushed silver field, in the center a high relief silver face of a serene young woman asleep with eyes closed, flowing polished gold hair shaped like ocean waves, symmetrical, frontal, on a pure black background, studio product lighting, ultra detailed, no text, no letters, no inscription"
+echo DONE

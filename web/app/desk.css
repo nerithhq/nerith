@@ -1,0 +1,66 @@
+.desk{background:var(--wine)}
+.wrap{padding:96px var(--pad) 60px;max-width:1240px;margin:0 auto;display:grid;gap:22px}
+.clock{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end;padding:34px 0 30px;border-bottom:1px solid var(--line-d)}
+.state{font-size:clamp(56px,9vw,128px);font-weight:500;letter-spacing:-.06em;line-height:.9;margin-top:18px}
+.state .dot{color:var(--gold)}
+.since{font-size:14px;opacity:.85;margin-top:14px;max-width:440px}
+.cd{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cd dt{font-size:11px;opacity:.7}
+.cd dd{font-family:"JetBrains Mono",monospace;font-size:15px;margin-top:6px}
+#cd{font-size:26px;font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.03em}
+
+.panel{background:var(--cream);color:var(--ink);border-radius:18px;padding:28px clamp(18px,3vw,34px)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.ph h2{font-size:28px;font-weight:600;letter-spacing:-.04em}
+.ph p{font-size:12.5px;color:var(--ink-soft);max-width:560px}
+.ph a{text-decoration:underline;text-underline-offset:3px}
+.empty{font-size:13px;color:var(--ink-soft)}
+
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line-l);border-radius:14px;padding:18px 18px 14px;display:grid;gap:10px}
+.card h3{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:600}
+.card h3 span{font-size:11px;font-weight:500;color:var(--ink-soft)}
+.px{font-size:34px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.px small{font-size:13px;color:var(--ink-soft);letter-spacing:0;margin-left:6px}
+.gap{font-family:"JetBrains Mono",monospace;font-size:12px}
+.spark{width:100%;height:64px;display:block}
+.spark .l{fill:none;stroke:var(--ink);stroke-width:1.4}
+.spark .c{stroke:var(--ink);stroke-dasharray:3 4;opacity:.5}
+.spark .b{fill:#e9b9b4;opacity:.5}
+.fees{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--line-l);padding-top:10px}
+.fees div{font-size:11px;color:var(--ink-soft)}
+.fees b{display:block;font-size:18px;color:var(--ink);font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.fees .k b{color:var(--hl)}
+.meta{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-soft)}
+.meta a{text-decoration:underline;text-underline-offset:2px}
+
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kv{border:1px solid var(--line-l);border-radius:14px;padding:14px 16px}
+.kv dt{font-size:11px;color:var(--ink-soft)}
+.kv dd{font-size:22px;font-weight:600;letter-spacing:-.03em;margin-top:4px}
+.kv dd small{font-size:11px;font-weight:500;color:var(--ink-soft);letter-spacing:0;display:block;margin-top:2px}
+.addr{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.addr div{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.addr b{color:var(--ink);font-family:Inter,sans-serif;font-weight:600;margin-right:6px}
+.rounds{margin-top:18px;width:100%;border-collapse:collapse;font-size:12.5px}
+.rounds th,.wk th{text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:8px 10px;border-bottom:1.5px solid var(--ink)}
+.rounds td,.wk td{padding:9px 10px;border-bottom:1px solid var(--line-l);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;border-radius:99px;padding:2px 8px;border:1px solid var(--ink)}
+.tag.live{background:var(--ink);color:var(--cream)}
+
+.bt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.bt .kv dd{font-size:26px}
+.tabs2{display:flex;gap:6px;margin-bottom:10px}
+.tabs2 button{font-size:12px;font-weight:600;border:1px solid var(--ink);border-radius:99px;padding:6px 14px;color:var(--ink);transition:background .2s,color .2s}
+.tabs2 button[aria-selected="true"],.tabs2 button:hover{background:var(--ink);color:var(--cream)}
+.tw{overflow-x:auto}
+.wk{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+.wk td.up{color:var(--ink)}.wk td.dn{color:var(--hl)}
+.wk td.s{font-weight:600}
+
+@media (max-width:900px){
+  .clock{grid-template-columns:1fr}
+  .mk,.bt{grid-template-columns:1fr}
+  .ch{grid-template-columns:1fr 1fr}
+  .links a:not(.on){display:none}
+}
