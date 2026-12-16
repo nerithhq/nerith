@@ -29,6 +29,12 @@ const ORACLE_ABI = [
   "function roundCount() view returns (uint256)", "function live() view returns (bool,uint256)", "function window() view returns (uint64)",
   "function rounds(uint256) view returns (address reporter,uint128 amount,uint128 price,uint64 start,uint32 challenges,bool settled)",
 ];
+// last good chain read; a slow or failing RPC serves it (marked stale) instead of an error
+let lastChain = null;
+async function chainCached() {
+  try { const v = await chain(); if (v.deployed) lastChain = { ...v, readAt: Date.now() }; return v; }
+  catch (e) { return lastChain ? { ...lastChain, stale: true } : { deployed: false, error: e.shortMessage || e.message }; }
+}
 async function chain() {
   const net = existsSync(join(ROOT, "data", "deploy-mainnet.json")) ? "mainnet" : existsSync(join(ROOT, "data", "deploy-local.json")) ? "local" : null;
   if (!net) return { deployed: false };
@@ -64,7 +70,7 @@ createServer(async (req, res) => {
     const url = new URL(req.url, "http://x");
     if (url.pathname === "/api/live") return send(res, 200, await live());
     if (url.pathname === "/api/backtest") return send(res, 200, await readFile(join(ROOT, "data", "backtest.json")));
-    if (url.pathname === "/api/chain") return send(res, 200, await chain().catch((e) => ({ deployed: false, error: e.shortMessage || e.message })));
+    if (url.pathname === "/api/chain") return send(res, 200, await chainCached());
     if (url.pathname === "/api/markets") return send(res, 200, MARKETS);
     let p = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, "");
     if (p.endsWith("/")) p += "index.html";
