@@ -9,5 +9,6 @@
   "window": 900,
   "minAmount": "0.01",
   "deployer": "0x15f1A34FDA86d66E0Fc7B71D14b137b56b32E763",
-  "deployedAt": "2026-12-16T06:07:05.968Z"
+  "deployedAt": "2026-12-16T06:07:05.968Z",
+  "fromBlock": 139272193
 }

@@ -78,7 +78,7 @@
     $("#chainBody").innerHTML = `
       <div class="ch">
         <dl class="kv"><dt>Anchor</dt><dd>${o.anchor ? fmt(o.anchor) : "–"}<small>${o.observedAt ? "observed " + dur(age) + " ago" : "no settled report yet"}</small></dd></dl>
-        <dl class="kv"><dt>Pool price</dt><dd>${fmt(p.price)}<small>${fmt(p.stock, 3)} stock · ${fmt(p.usdg, 0)} USDG</small></dd></dl>
+        <dl class="kv"><dt>Pool price</dt><dd>${fmt(p.price)}<small>${fmt(p.stock, 4)} stock · ${fmt(p.usdg, 2)} USDG</small></dd></dl>
         <dl class="kv"><dt>Fee, selling stock</dt><dd>${fee(p.sellFee)}</dd></dl>
         <dl class="kv"><dt>Fee, buying stock</dt><dd>${fee(p.buyFee)}</dd></dl>
         <dl class="kv"><dt>Hourly σ of anchors</dt><dd>${o.sigmaPct.toFixed(2)}%</dd></dl>
@@ -89,6 +89,10 @@
       <div class="addr">${Object.entries(c.addresses).map(([k, a]) => `<div><b>${esc(k)}</b>${link(a)}</div>`).join("")}</div>
       <table class="rounds"><thead><tr><th>Round</th><th>Price</th><th>Bundle</th><th>Reporter</th><th>Challenges</th><th>Status</th></tr></thead><tbody>
       ${o.rounds.map((r) => `<tr><td>#${r.id}</td><td>${fmt(r.price)}</td><td>${fmt(r.amount, 3)}</td><td>${link(r.reporter)}</td><td>${r.challenges}</td><td>${r.settled ? '<span class="tag">settled</span>' : '<span class="tag live">open to challenge</span>'}</td></tr>`).join("") || '<tr><td colspan="6">No reports yet.</td></tr>'}
+      </tbody></table>
+      <h3 class="sub">Pool activity</h3>
+      <table class="rounds"><thead><tr><th>Event</th><th>Detail</th><th>Fee</th><th>Pool vs anchor</th><th>Wallet</th><th>Transaction</th></tr></thead><tbody>
+      ${(c.activity || []).map((x) => `<tr><td>${x.kind === "add" ? "Liquidity added" : x.kind === "remove" ? "Liquidity removed" : x.kind === "buy" ? "Swap: buy stock" : "Swap: sell stock"}</td><td>${x.kind === "add" || x.kind === "remove" ? `${fmt(Math.abs(x.stock), 4)} stock + ${fmt(Math.abs(x.usdg), 2)} USDG` : x.kind === "buy" ? `${fmt(x.amountIn, 2)} USDG → ${fmt(x.amountOut, 5)} stock` : `${fmt(x.amountIn, 5)} stock → ${fmt(x.amountOut, 2)} USDG`}</td><td>${x.feeBps != null ? (x.feeBps / 100).toFixed(2) + "%" + (x.marketOpen ? "" : "<small>market closed</small>") : "–"}</td><td>${x.poolPrice ? `${fmt(x.poolPrice)} / ${fmt(x.anchor)}` : "–"}</td><td>${link(x.who)}</td><td>${c.explorer ? `<a href="${c.explorer}/tx/${x.tx}" target="_blank" rel="noopener">${short(x.tx)}</a>` : short(x.tx)}</td></tr>`).join("") || '<tr><td colspan="6">No liquidity or swaps yet.</td></tr>'}
       </tbody></table>`;
   }
 

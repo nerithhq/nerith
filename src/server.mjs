@@ -24,6 +24,10 @@ const POOL_ABI = [
   "function poolPrice() view returns (uint256)", "function reserveStock() view returns (uint256)", "function reserveUsdg() view returns (uint256)",
   "function feeNow(bool) view returns (tuple(uint256 feeBps,uint256 gapBps,uint256 bandBps,bool toward,bool open,bool stale,uint256 anchor,uint256 anchorAge))",
 ];
+const POOL_EVENTS = [
+  "event Liquidity(address indexed who, int256 stockDelta, int256 usdgDelta, int256 shares)",
+  "event Swap(address indexed who, bool stockIn, uint256 amountIn, uint256 amountOut, uint256 feeBps, uint256 poolPrice, uint256 anchor, bool marketOpen)",
+];
 const ORACLE_ABI = [
   "function latest() view returns (uint128,uint64)", "function sigma() view returns (uint256)", "function rewardPool() view returns (uint256)",
   "function roundCount() view returns (uint256)", "function live() view returns (bool,uint256)", "function window() view returns (uint64)",
@@ -31,9 +35,13 @@ const ORACLE_ABI = [
 ];
 // last good chain read; a slow or failing RPC serves it (marked stale) instead of an error
 let lastChain = null;
-async function chainCached() {
+async function refreshChain() {
   try { const v = await chain(); if (v.deployed) lastChain = { ...v, readAt: Date.now() }; return v; }
   catch (e) { return lastChain ? { ...lastChain, stale: true } : { deployed: false, error: e.shortMessage || e.message }; }
+}
+async function chainCached() {
+  if (lastChain && Date.now() - lastChain.readAt < 60_000) return lastChain;
+  return refreshChain();
 }
 async function chain() {
   const net = existsSync(join(ROOT, "data", "deploy-mainnet.json")) ? "mainnet" : existsSync(join(ROOT, "data", "deploy-local.json")) ? "local" : null;
@@ -50,12 +58,22 @@ async function chain() {
     const r = await oracle.rounds(i);
     rounds.push({ id: i, reporter: r.reporter, price: Number(r.price) / 1e6, amount: Number(ethers.formatUnits(r.amount, 18)), start: Number(r.start), challenges: Number(r.challenges), settled: r.settled });
   }
+  // every Liquidity and Swap the pool has emitted, newest first, each with its transaction
+  const ev = new ethers.Interface(POOL_EVENTS);
+  const logs = await p.getLogs({ address: dep.pool, fromBlock: dep.fromBlock || 0, toBlock: "latest" }).catch(() => []);
+  const activity = logs.map((l) => {
+    const e = ev.parseLog(l); if (!e) return null;
+    const a = e.args, base = { tx: l.transactionHash, block: l.blockNumber, who: a.who };
+    if (e.name === "Liquidity") return { ...base, kind: Number(a.shares) >= 0 ? "add" : "remove", stock: Number(ethers.formatUnits(a.stockDelta, 18)), usdg: Number(a.usdgDelta) / 1e6 };
+    return { ...base, kind: a.stockIn ? "sell" : "buy", amountIn: a.stockIn ? Number(ethers.formatUnits(a.amountIn, 18)) : Number(a.amountIn) / 1e6, amountOut: a.stockIn ? Number(a.amountOut) / 1e6 : Number(ethers.formatUnits(a.amountOut, 18)), feeBps: Number(a.feeBps), poolPrice: Number(a.poolPrice) / 1e6, anchor: Number(a.anchor) / 1e6, marketOpen: a.marketOpen };
+  }).filter(Boolean).reverse();
   const fee = (q) => ({ feeBps: Number(q.feeBps), gapBps: Number(q.gapBps), bandBps: Number(q.bandBps), toward: q.toward, open: q.open, stale: q.stale });
   return {
     deployed: true, network: net, addresses: { stock: dep.stock, usdg: dep.usdg, clock: dep.clock, oracle: dep.oracle, pool: dep.pool },
     explorer: net === "mainnet" ? "https://robinhoodchain.blockscout.com" : null,
     block: { number: block.number, time: block.timestamp },
     pool: { price: Number(price) / 1e6, stock: Number(ethers.formatUnits(rs, 18)), usdg: Number(ru) / 1e6, sellFee: fee(sell), buyFee: fee(buy) },
+    activity,
     oracle: { anchor: Number(latest[0]) / 1e6, observedAt: Number(latest[1]), sigmaPct: Number(sigma) / 1e16, rewardPool: Number(rewardPool) / 1e6, rounds, live: lv[0], window: Number(win) },
   };
 }
@@ -64,6 +82,10 @@ function send(res, code, body, type = "application/json") {
   res.writeHead(code, { ...HEADERS, "content-type": type, "cache-control": type === "application/json" ? "no-store" : "public, max-age=300" });
   res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
+
+// keep both reads warm so a visitor never waits on a cold RPC
+refreshChain(); live().catch(() => {});
+setInterval(() => { refreshChain(); live().catch(() => {}); }, 20_000).unref();
 
 createServer(async (req, res) => {
   try {

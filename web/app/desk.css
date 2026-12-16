@@ -64,3 +64,6 @@
   .ch{grid-template-columns:1fr 1fr}
   .links a:not(.on){display:none}
 }
+
+/* pool activity heading under the rounds table */
+.sub { margin: 32px 0 10px; font-size: 14px; font-weight: 600; letter-spacing: .01em; }
