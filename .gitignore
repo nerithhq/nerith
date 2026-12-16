@@ -15,3 +15,6 @@ brand/rejected/
 # studio: runtime data holds the studio key and the encrypted buyback wallet
 studio/data/
 studio/node_modules/
+
+# X content kit: launch plans (burn, dex, CA posts) stay private until posted
+konten-x/
