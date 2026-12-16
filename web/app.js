@@ -259,3 +259,29 @@
   addEventListener("resize", onScroll);
   onScroll();
 })();
+
+// ---------- demo films: one per part of the engine; plays only while on screen, never for reduced motion ----------
+(() => {
+  const vid = document.getElementById("demoVid"); if (!vid) return;
+  const cap = document.getElementById("demoCap"), play = document.getElementById("demoPlay");
+  const CAPS = {
+    clock: "The NYSE calendar on chain: open, overnight and weekend, each with its own fee.",
+    anchor: "A real weekend. TSLA held near Friday's close on the perps, then fell hours before Monday's open; the anchor followed it.",
+    report: "A reporter locks stock and USDG at the price they post. Fifteen minutes later, unchallenged, it is the anchor.",
+    challenge: "A wrong report can be traded against at a loss to its reporter, then replaced by a bundle 1.5× larger.",
+    fee: "While the exchange is shut the band widens every hour, and the trade that closes a known gap pays 75% of it.",
+    desk: "The desk at nerith.xyz/app: live anchors, every report, every swap, read from Robinhood Chain.",
+  };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let seen = false;
+  const go = () => { if (still) { play.hidden = false; return; } vid.play().catch(() => { play.hidden = false; }); };
+  play.addEventListener("click", () => { play.hidden = true; vid.controls = still; vid.play().catch(() => {}); });
+  document.querySelectorAll(".demo-tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".demo-tabs button").forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+    const v = b.dataset.v; vid.classList.add("swap");
+    vid.poster = `video/${v}.jpg`; vid.src = `video/${v}.mp4`; cap.textContent = CAPS[v];
+    vid.addEventListener("loadeddata", () => vid.classList.remove("swap"), { once: true });
+    vid.load(); if (seen) go();
+  }));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { if (vid.preload === "none") { vid.preload = "auto"; vid.load(); } go(); } else vid.pause(); }, { threshold: .35 }).observe(vid);
+})();

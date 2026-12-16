@@ -23,6 +23,7 @@
   <nav class="links" aria-label="Main">
     <a href="#top" class="on">Home</a>
     <a href="#caps">How it works</a>
+    <a href="#demo">Demo</a>
     <a href="#states">Market states</a>
     <a href="#nums">Backtest</a>
     <div class="ca soon" id="caChip" title="Contract address"><span class="ca-k">CA</span><span class="ca-addr">Coming soon</span><button type="button" class="ca-copy" hidden aria-label="Copy the contract address"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><a class="ca-buy" hidden target="_blank" rel="noopener">Buy</a></div>
@@ -180,11 +181,32 @@
 </section>
 
 <!-- MARKET STATES (circle reveal) -->
+<!-- DEMO: one short film per part of the engine -->
+<section class="demo dark" id="demo">
+  <div class="demo-head">
+    <p class="eyebrow"><i></i>§03 — Demo</p>
+    <h2 class="h-big">See each part run<b class="dot">.</b></h2>
+  </div>
+  <div class="demo-tabs" role="tablist" aria-label="Demo films">
+    <button role="tab" aria-selected="true" data-v="clock">Clock</button>
+    <button role="tab" aria-selected="false" data-v="anchor">Anchor</button>
+    <button role="tab" aria-selected="false" data-v="report">Report</button>
+    <button role="tab" aria-selected="false" data-v="challenge">Challenge</button>
+    <button role="tab" aria-selected="false" data-v="fee">Fee</button>
+    <button role="tab" aria-selected="false" data-v="desk">Desk</button>
+  </div>
+  <div class="demo-frame">
+    <video id="demoVid" muted loop playsinline preload="none" poster="video/clock.jpg" aria-label="Demo film"><source src="video/clock.mp4" type="video/mp4"></video>
+    <button class="demo-play" id="demoPlay" type="button" aria-label="Play the demo" hidden>▶</button>
+  </div>
+  <p class="demo-cap" id="demoCap">The NYSE calendar on chain: open, overnight and weekend, each with its own fee.</p>
+</section>
+
 <section class="tiers-wrap" id="states">
   <div class="tiers-stick">
     <div class="tiers light" id="tiersPane">
       <div class="tiers-in">
-        <p class="eyebrow"><i></i>§03 — Market states</p>
+        <p class="eyebrow"><i></i>§04 — Market states</p>
         <h2 class="h-two">One fee, three clocks<br><span>and a real weekend to prove it.</span></h2>
         <div class="tiers-grid">
           <div class="acc" role="radiogroup" aria-label="Market state">
@@ -217,7 +239,7 @@
 
 <!-- NUMBERS -->
 <section class="nums dark" id="nums">
-  <p class="eyebrow"><i></i>§04 — Backtest</p>
+  <p class="eyebrow"><i></i>§05 — Backtest</p>
   <h2 class="h-mid"><span id="n-weekends">–</span> real weekends. Same arbitrage. Less of it paid by LPs.</h2>
   <dl class="bign">
     <div><dt><span data-k="tslaSaved">0</span><small>%</small></dt><dd>TSLA weekend LP loss cut</dd></div>
@@ -231,7 +253,7 @@
 <!-- NEXT -->
 <section class="next light" id="next">
   <div class="next-copy">
-    <p class="eyebrow"><i></i>§05 — Next move</p>
+    <p class="eyebrow"><i></i>§06 — Next move</p>
     <h2 class="h-two solid">Anchor your pool<br>before Friday.</h2>
     <p class="next-lede">Watch the anchor drift against Friday's close in real time, and see the fee a Nerith pool would charge right now.</p>
     <div class="ctas">

@@ -1,7 +1,7 @@
 // Nerith site + API. node src/server.mjs  ->  http://localhost:5950
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, createReadStream } from "node:fs";
 import { join, dirname, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -103,6 +103,16 @@ createServer(async (req, res) => {
     const st = await stat(file).catch(() => null);
     if (!st) return send(res, 404, "not found", "text/plain");
     if (st.isDirectory()) { res.writeHead(301, { location: url.pathname + "/" }); return res.end(); }
+    // videos answer byte ranges (Safari and iOS will not play an mp4 without them)
+    if (extname(file) === ".mp4") {
+      const size = st.size, m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || "");
+      const base = { ...HEADERS, "content-type": "video/mp4", "accept-ranges": "bytes", "cache-control": "public, max-age=86400" };
+      if (!m) { res.writeHead(200, { ...base, "content-length": size }); return createReadStream(file).pipe(res); }
+      const start = m[1] ? +m[1] : Math.max(0, size - +m[2]), end = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+      if (start >= size || start > end) { res.writeHead(416, { ...base, "content-range": `bytes */${size}` }); return res.end(); }
+      res.writeHead(206, { ...base, "content-range": `bytes ${start}-${end}/${size}`, "content-length": end - start + 1 });
+      return createReadStream(file, { start, end }).pipe(res);
+    }
     send(res, 200, await readFile(file), TYPES[extname(file)] || "application/octet-stream");
   } catch (e) {
     send(res, 500, { error: String(e.message || e) });
