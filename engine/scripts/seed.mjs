@@ -38,7 +38,7 @@ console.log(`\nYour wallet  ${w.address}`);
 console.log(`  ETH ${ethers.formatEther(eth)}   TSLA ${f18(bt)}   USDG ${f6(bu)}`);
 console.log(`Pool ${dep.pool}`);
 console.log(`  holds TSLA ${f18(rs)}  USDG ${f6(ru)}   ${rs > 0n ? "pool price" : "on-chain anchor"} $${f6(price)}`);
-if (eth < ethers.parseEther("0.0003")) { console.log("  ! not enough ETH for gas"); process.exit(1); }
+if (eth < ethers.parseEther("0.00005")) { console.log("  ! not enough ETH for gas"); process.exit(1); }
 
 // ---- 1. liquidity: equal value of both sides at the anchor (or at the pool's own ratio once it has liquidity)
 const maxU = bt * price / 10n ** 18n < bu ? bt * price / 10n ** 18n : bu;
