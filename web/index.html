@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nerith | The weekend anchor for tokenized stocks</title>
-<meta name="description" content="When the exchange closes, Nerith anchors Robinhood Chain stock pools to the price still trading overnight. Reported every hour, open to challenge, settled on-chain. The bot that waits for Monday pays the gap.">
+<meta name="description" content="When the exchange closes, Nerith anchors Robinhood Chain stock pools to the price still trading overnight. Reported every two hours while the exchange is shut, open to challenge, settled on-chain. The bot that waits for Monday pays the gap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
   <div class="hero-copy">
     <p class="eyebrow"><i></i>The weekend anchor for tokenized stocks</p>
     <h1 class="h-hero">The exchange<br>sleeps. The price<br>keeps <span class="rot" id="rot">moving</span><b class="dot">.</b></h1>
-    <p class="lede">Nerith anchors Robinhood Chain stock pools to the price still trading overnight on Hyperliquid perps. Reported every hour, open to challenge, settled on-chain. The bot that waits for Monday pays the gap.</p>
+    <p class="lede">Nerith anchors Robinhood Chain stock pools to the price still trading overnight on Hyperliquid perps. Reported every two hours while the exchange is shut, open to challenge, settled on-chain. The bot that waits for Monday pays the gap.</p>
     <div class="ctas">
       <a class="btn" href="app/">Open the desk</a>
       <a class="btn-text" href="#caps">How it works</a>
@@ -46,7 +46,7 @@
     <dl class="hstats">
       <div><dt id="hs-saved">–</dt><dd>Weekend LP loss cut, TSLA</dd></div>
       <div><dt id="hs-err">–</dt><dd>Anchor vs Monday open</dd></div>
-      <div><dt>1h</dt><dd>Between anchors</dd></div>
+      <div><dt>2h</dt><dd>Between anchors</dd></div>
       <div><dt>15 min</dt><dd>Challenge window</dd></div>
     </dl>
   </div>
@@ -110,7 +110,7 @@
         <h2 class="h-cap">Watch<b class="dot">.</b></h2>
         <p class="cap-lede">While the exchange sleeps, stock perps on Hyperliquid keep trading. That is the price Nerith watches.</p>
         <ul>
-          <li>Mid price of the HIP-3 perp, every hour</li>
+          <li>Mid price of the HIP-3 perp, reported every two hours</li>
           <li>Adjusted by its basis at the Friday close</li>
           <li>TSLA, NVDA and SPY to start</li>
           <li>Three times closer to Monday's open than Friday's close</li>
@@ -193,7 +193,7 @@
             </button>
             <button class="row" role="radio" aria-checked="false" data-t="1">
               <span class="r"></span><span class="t">Overnight</span><span class="m">Narrow band</span>
-              <span class="d">Seventeen and a half hours shut. Anchors keep coming every hour, and the band widens a little with each hour since the last one.</span>
+              <span class="d">Seventeen and a half hours shut. Anchors keep coming every two hours, and the band widens a little with each hour since the close.</span>
             </button>
             <button class="row" role="radio" aria-checked="false" data-t="2">
               <span class="r"></span><span class="t">Weekend</span><span class="m">Gap priced</span>
