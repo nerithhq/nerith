@@ -5,6 +5,8 @@
   const pct = (v, d = 2) => `${v >= 0 ? "+" : ""}${v.toFixed(d)}%`;
   const ny = (t) => new Date(t * 1000).toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "2-digit" }) + " NY";
   const dur = (s) => { s = Math.max(0, Math.floor(s)); const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60); return d ? `${d}d ${h}h ${m}m` : h ? `${h}h ${m}m` : `${m}m ${s % 60}s`; };
+  // countdowns tick by the second; durations elsewhere stay coarse
+  const cdDur = (s) => { s = Math.max(0, Math.floor(s)); const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return d ? `${d}d ${h}h ${m}m` : h ? `${h}h ${m}m ${x}s` : `${m}m ${x}s`; };
   const usd = (v) => (v < 0 ? "−$" : "$") + fmt(Math.abs(v));
   const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
   let LIVE = null;
@@ -18,13 +20,13 @@
     if (c.state === "OPEN") {
       $("#since").textContent = "The exchange is trading. Pools pay the base fee, plus the gap term if they drift from the anchor.";
       $("#cd-label").textContent = "Closes in";
-      $("#cd").textContent = dur(c.close - now);
+      $("#cd").textContent = cdDur(c.close - now);
       $("#nextOpen").textContent = ny(c.close);
       $("#nextLabel").textContent = "Closes at";
     } else {
       $("#since").textContent = `Shut for ${dur(now - c.lastClose)}. Every hour without a print widens the band, and the anchor keeps following the perps.`;
       $("#cd-label").textContent = "Opens in";
-      $("#cd").textContent = dur(c.nextOpen - now);
+      $("#cd").textContent = cdDur(c.nextOpen - now);
       $("#nextOpen").textContent = ny(c.nextOpen);
       $("#nextLabel").textContent = "Next open";
     }
@@ -87,13 +89,13 @@
         <dl class="kv"><dt>Block</dt><dd>${c.block.number}<small>${new Date(c.block.time * 1000).toLocaleTimeString()}</small></dd></dl>
       </div>
       <div class="addr">${Object.entries(c.addresses).map(([k, a]) => `<div><b>${esc(k)}</b>${link(a)}</div>`).join("")}</div>
-      <table class="rounds"><thead><tr><th>Round</th><th>Price</th><th>Bundle</th><th>Reporter</th><th>Challenges</th><th>Status</th></tr></thead><tbody>
+      <div class="tw"><table class="rounds"><thead><tr><th>Round</th><th>Price</th><th>Bundle</th><th>Reporter</th><th>Challenges</th><th>Status</th></tr></thead><tbody>
       ${o.rounds.map((r) => `<tr><td>#${r.id}</td><td>${fmt(r.price)}</td><td>${fmt(r.amount, 3)}</td><td>${link(r.reporter)}</td><td>${r.challenges}</td><td>${r.settled ? '<span class="tag">settled</span>' : '<span class="tag live">open to challenge</span>'}</td></tr>`).join("") || '<tr><td colspan="6">No reports yet.</td></tr>'}
-      </tbody></table>
+      </tbody></table></div>
       <h3 class="sub">Pool activity</h3>
-      <table class="rounds"><thead><tr><th>Event</th><th>Detail</th><th>Fee</th><th>Pool vs anchor</th><th>Wallet</th><th>Transaction</th></tr></thead><tbody>
+      <div class="tw"><table class="rounds"><thead><tr><th>Event</th><th>Detail</th><th>Fee</th><th>Pool vs anchor</th><th>Wallet</th><th>Transaction</th></tr></thead><tbody>
       ${(c.activity || []).map((x) => `<tr><td>${x.kind === "add" ? "Liquidity added" : x.kind === "remove" ? "Liquidity removed" : x.kind === "buy" ? "Swap: buy stock" : "Swap: sell stock"}</td><td>${x.kind === "add" || x.kind === "remove" ? `${fmt(Math.abs(x.stock), 4)} stock + ${fmt(Math.abs(x.usdg), 2)} USDG` : x.kind === "buy" ? `${fmt(x.amountIn, 2)} USDG → ${fmt(x.amountOut, 5)} stock` : `${fmt(x.amountIn, 5)} stock → ${fmt(x.amountOut, 2)} USDG`}</td><td>${x.feeBps != null ? (x.feeBps / 100).toFixed(2) + "%" + (x.marketOpen ? "" : "<small>market closed</small>") : "–"}</td><td>${x.poolPrice ? `${fmt(x.poolPrice)} / ${fmt(x.anchor)}` : "–"}</td><td>${link(x.who)}</td><td>${c.explorer ? `<a href="${c.explorer}/tx/${x.tx}" target="_blank" rel="noopener">${short(x.tx)}</a>` : short(x.tx)}</td></tr>`).join("") || '<tr><td colspan="6">No liquidity or swaps yet.</td></tr>'}
-      </tbody></table>`;
+      </tbody></table></div>`;
   }
 
   // ---------- backtest ----------

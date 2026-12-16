@@ -57,5 +57,5 @@ CONF
 systemctl daemon-reload && systemctl enable --now nerith-web && nginx -t 2>&1 | tail -1 && systemctl reload nginx"
 fi
 
-ssh "$HOST" "systemctl restart nerith-web && sleep 10 && systemctl is-active nerith-web && curl -s -o /dev/null -w 'local %{http_code}\n' http://127.0.0.1:$PORT/"
+ssh "$HOST" "systemctl restart nerith-web && for i in \$(seq 1 40); do curl -sf -o /dev/null http://127.0.0.1:$PORT/ && break; sleep 1; done; systemctl is-active nerith-web && curl -s -o /dev/null -w 'local %{http_code}\n' http://127.0.0.1:$PORT/"
 echo "Deployed. https://$DOMAIN"

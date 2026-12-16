@@ -79,7 +79,9 @@ async function chain() {
 }
 
 function send(res, code, body, type = "application/json") {
-  res.writeHead(code, { ...HEADERS, "content-type": type, "cache-control": type === "application/json" ? "no-store" : "public, max-age=300" });
+  // pages, styles and scripts revalidate on every load so a deploy shows at once; images and fonts cache for a day
+  const cc = type === "application/json" ? "no-store" : /html|css|javascript/.test(type) ? "no-cache" : "public, max-age=86400";
+  res.writeHead(code, { ...HEADERS, "content-type": type, "cache-control": cc });
   res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
 
