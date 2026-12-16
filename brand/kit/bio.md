@@ -19,4 +19,4 @@ arbitrageurs pay the price of the weekend instead of the LPs.
 Live on Robinhood Chain mainnet (TSLA). Backtest across 27 real weekends:
 TSLA LPs lose about 48% less than a flat-fee pool.
 
-github.com/nerithhq
+github.com/nerithhq · x.com/nerithhq

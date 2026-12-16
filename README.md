@@ -1,6 +1,6 @@
 # Nerith
 
-The weekend anchor for tokenized stocks on Robinhood Chain. Live at [nerith.xyz](https://nerith.xyz).
+The weekend anchor for tokenized stocks on Robinhood Chain. Live at [nerith.xyz](https://nerith.xyz) · [x.com/nerithhq](https://x.com/nerithhq).
 
 When the exchange closes, stock pools keep quoting Friday's price while the real price keeps trading on Hyperliquid HIP-3 perps. Nerith brings that price on-chain through a report-and-challenge oracle, and the pool's fee reads it: a trade that closes a gap the anchor already shows pays most of that gap.
 
